@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id("xyz.jpenilla.run-paper") version '3.1.0'
+    id 'com.gradleup.shadow' version '9.6.1'
+}
+
+group = 'be.artex'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+}
+
+dependencies {
+    implementation 'org.jetbrains:annotations:26.1.0'
+
+    compileOnly "net.kyori:adventure-text-minimessage:5.2.0"
+    compileOnly 'io.papermc.paper:paper-api:26.3.build.+'
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+tasks {
+    runServer {
+        minecraftVersion("26.3")
+    }
+}
+
+shadowJar {
+    archiveClassifier.set('')
+    relocate 'fr.mrmicky.fastboard', 'be.azurite.fastboard'
+}
+
+build.dependsOn(shadowJar)
+jar.enabled = false
