@@ -3,6 +3,8 @@ package be.artex.APEP.command;
 import be.artex.APEP.APEP;
 import be.artex.APEP.PBiomeProvider;
 import be.artex.APEP.PregenState;
+import be.artex.APEP.populators.WaterFiller;
+import be.artex.APEP.populators.WorldPopulator;
 import net.kyori.adventure.text.Component;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
@@ -37,9 +39,10 @@ public class PregenCommand implements CommandExecutor {
                 .generateStructures(true)
                 .createWorld();
 
+        APEP.pregenedWorld.getPopulators().add(new WorldPopulator());
+
         return true;
     }
-
 
     public boolean checkState(Player sender) {
         if (APEP.pregenState == PregenState.IN_PROGRESS) {

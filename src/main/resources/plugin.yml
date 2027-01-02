@@ -2,3 +2,8 @@ name: APEP
 version: '1.0-SNAPSHOT'
 main: be.artex.APEP.APEP
 api-version: '26.3'
+commands:
+  pregen:
+    usage: /pregen <radius>
+  join:
+    usage: /join
